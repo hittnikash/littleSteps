@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ef">
+  <title>Little Steps — Feelings, Play & Routines</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to activities</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Little Steps home" id="homeButton">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>little steps</span>
+      </a>
+      <p class="topbar-note">A gentle place to communicate, play, breathe, and reset.</p>
+      <button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false">Parent mode</button>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">
+        <span aria-hidden="true">🔈</span><span id="soundLabel">Voice off</span>
+      </button>
+      <button class="settings-toggle" type="button" data-go-screen="settings" aria-label="Open settings">⚙ Settings</button>
+    </header>
+
+    <nav class="main-nav" aria-label="Main activities">
+      <button class="nav-tab active" data-screen="feelings" data-mode="kid" type="button">Feelings</button>
+      <button class="nav-tab" data-screen="calmGarden" data-mode="kid" type="button">Calm Garden</button>
+      <button class="nav-tab" data-screen="breathing" data-mode="kid" type="button">Rainbow breathing</button>
+      <button class="nav-tab" data-screen="grounding" data-mode="kid" type="button">Grounding hunt</button>
+      <button class="nav-tab" data-screen="breathingFun" data-mode="kid" type="button">Breathing fun</button>
+      <button class="nav-tab" data-screen="activities" data-mode="kid" type="button">Activities</button>
+      <button class="nav-tab" data-screen="findIt" data-mode="kid" type="button">Find It!</button>
+      <button class="nav-tab" data-screen="firstThen" data-mode="kid" type="button">First–Then</button>
+      <button class="nav-tab" data-screen="choices" data-mode="kid" type="button">Make a choice</button>
+      <button class="nav-tab" data-screen="needs" data-mode="kid" type="button">I Need / I Am</button>
+      <button class="nav-tab" data-screen="pause" data-mode="kid" type="button">Stop / Pause</button>
+      <button class="nav-tab" data-screen="adventurePark" data-mode="kid" type="button">Adventure Park</button>
+      <button class="nav-tab" data-screen="play" data-mode="kid" type="button">Puzzles & Play</button>
+      <button class="nav-tab" data-screen="buildSpace" data-mode="kid" type="button">Build Space</button>
+      <button class="nav-tab" data-screen="cards" data-mode="kid" type="button">My cards</button>
+      <button class="nav-tab" data-screen="communication" data-mode="kid" type="button">Communication board</button>
+      <button class="nav-tab" data-screen="parentProfile" data-mode="parent" type="button">Child profile & preferences</button>
+      <button class="nav-tab" data-screen="grownups" data-mode="parent" type="button">Parent resources</button>
+      <button class="nav-tab" data-screen="routineBuilder" data-mode="parent" type="button">Build a routine</button>
+      <button class="nav-tab" data-screen="tracking" data-mode="parent" type="button">Sensory tracker</button>
+      <button class="nav-tab" data-screen="cardMaker" data-mode="parent" type="button">Card generator</button>
+      <button class="nav-tab" data-screen="parentFirstThen" data-mode="parent" type="button">First–Then builder</button>
+      <button class="nav-tab" data-screen="account" data-mode="parent" type="button">Family account</button>
+    </nav>
+
+    <div class="journey-bar" aria-label="Current place">
+      <span class="journey-mark" aria-hidden="true">✿</span>
+      <span id="journeyName" aria-live="polite">Your Little World</span>
+      <button class="journey-home" type="button" data-go-screen="home" aria-label="Return to your Little World">Back to my world</button>
+    </div>
+
+    <main id="mainContent" tabindex="-1">
+      <section class="screen active" id="homeScreen" aria-labelledby="worldTitle">
+        <div class="world-welcome">
+          <div class="world-copy"><p class="eyebrow">WELCOME TO YOUR LITTLE WORLD</p><h1 id="worldTitle">A little world of wonder</h1><p>Pick a place to explore. You can play, create, share how you feel, or take a quiet moment. You are always in charge.</p><div class="world-quick-actions"><button class="primary-button" type="button" data-go-screen="buildSpace">Let's build something</button><button class="soft-button" type="button" data-go-screen="feelings">Check in with my feelings</button><button class="outline-button" type="button" data-go-screen="worldMap">Explore my world map</button></div></div>
+          <div class="world-sky-art" aria-hidden="true"><span class="world-sun">☼</span><span class="world-cloud cloud-one">☁</span><span class="world-cloud cloud-two">☁</span><span class="world-hill hill-back"></span><span class="world-hill hill-front"></span><span class="world-flower flower-one">✿</span><span class="world-flower flower-two">✿</span></div>
+        </div>
+        <div class="world-section-heading"><div><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h2>Where shall we go?</h2></div><p>Explore in any order. There is no rush.</p></div>
+        <div class="world-destinations">
+          <button class="world-destination destination-build" type="button" data-go-screen="buildSpace"><span class="destination-art" aria-hidden="true">🤖 🚙</span><span class="destination-copy"><strong>Build & Create</strong><small>Make robots, cars, and big ideas.</small></span><span class="destination-arrow" aria-hidden="true">↗</span></button>
+          <button class="world-destination destination-adventure" type="button" data-go-screen="adventurePark"><span class="destination-art" aria-hidden="true">🦕 🧩</span><span class="destination-copy"><strong>Adventure Park</strong><small>Explore trails, find treasures, and cross the stepping stones.</small></span><span class="destination-arrow" aria-hidden="true">↗</span></button>
+          <button class="world-destination destination-calm" type="button" data-go-screen="calmGarden"><span class="destination-art" aria-hidden="true">🌈 🌿</span><span class="destination-copy"><strong>Calm Garden</strong><small>Breathing, grounding, and gentle pauses.</small></span><span class="destination-arrow" aria-hidden="true">↗</span></button>
+          <button class="world-destination destination-feelings" type="button" data-go-screen="feelings"><span class="destination-art" aria-hidden="true">💛 ☁️</span><span class="destination-copy"><strong>Feelings & Communication</strong><small>Share how you feel and what you need.</small></span><span class="destination-arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <div class="world-bottom-note"><span aria-hidden="true">🌼</span><p><strong>Your world, your way.</strong> You can explore, take a break, or come back whenever you like.</p></div>
+      </section>
+
+      <section class="screen" id="worldMapScreen" aria-labelledby="worldMapTitle" tabindex="-1">
+        <div class="intro"><p class="eyebrow">WANDER AT YOUR OWN PACE</p><h1 id="worldMapTitle">Our Little World Map</h1><p>Choose a place along the winding path. You can visit in any order, and every place will be here when you come back.</p></div>
+        <div class="little-world-map" aria-label="Map of Little Steps destinations">
+          <svg class="world-map-path" viewBox="0 0 720 360" preserveAspectRatio="none" aria-hidden="true"><path d="M85 270 C130 210 160 215 205 155 S315 80 365 145 S485 260 530 185 S620 95 660 65"/></svg>
+          <button class="map-place map-build" type="button" data-go-screen="buildSpace"><span>🤖</span><strong>Build & Create</strong><small>Make something new</small></button>
+          <button class="map-place map-adventure" type="button" data-go-screen="adventurePark"><span>🦕</span><strong>Adventure Park</strong><small>Follow a little trail</small></button>
+          <button class="map-place map-calm" type="button" data-go-screen="calmGarden"><span>🌿</span><strong>Calm Garden</strong><small>Find a quiet corner</small></button>
+          <button class="map-place map-feelings" type="button" data-go-screen="feelings"><span>💛</span><strong>Feelings & Words</strong><small>Share what you need</small></button>
+          <button class="map-place map-home" type="button" data-go-screen="home"><span>🏡</span><strong>My Home</strong><small>Come back anytime</small></button>
+        </div>
+        <div class="map-discoveries"><div><p class="eyebrow">TINY THINGS TO NOTICE</p><h2>Little discoveries</h2><p>Tap a discovery to see a gentle surprise. You can find them again whenever you like.</p></div><div class="discovery-grid" id="worldDiscoveryGrid"><button type="button" data-discovery="cloud">☁️ <strong>A drifting cloud</strong></button><button type="button" data-discovery="bird">🐦 <strong>A little bird</strong></button><button type="button" data-discovery="flower">🌼 <strong>A sunny flower</strong></button><button type="button" data-discovery="pond">🪷 <strong>A quiet pond</strong></button></div><p id="worldDiscoveryMessage" class="gentle-message" aria-live="polite">I wonder what we might notice today?</p></div>
+        <section class="world-friends" aria-labelledby="worldFriendsTitle">
+          <div class="world-friends-heading"><div><p class="eyebrow">FRIENDS ALONG THE WAY</p><h2 id="worldFriendsTitle">A little hello from a friend</h2><p>Our friends may have something kind to say when you visit a place.</p></div><span class="world-friends-sparkle" aria-hidden="true">✨</span></div>
+          <div class="world-friend-row">
+            <button type="button" class="world-friend" data-world-friend="fern"><span>🦊</span><strong>Fern</strong><small>Garden friend</small></button>
+            <button type="button" class="world-friend" data-world-friend="poppy"><span>🐰</span><strong>Poppy</strong><small>Color friend</small></button>
+            <button type="button" class="world-friend" data-world-friend="pip"><span>🐸</span><strong>Pip</strong><small>Trail friend</small></button>
+          </div>
+          <p class="world-friend-message" id="worldFriendMessage" aria-live="polite">Choose a friend for a little hello, or visit a place and see who has a message.</p>
+          <p class="world-visit-note" id="worldVisitNote">Every visit is part of your own little adventure.</p>
+        </section>
+        <button class="soft-button" type="button" data-go-screen="home">Back to my world</button>
+      </section>
+
+
+      <section class="screen" id="calmGardenScreen" aria-labelledby="calmGardenTitle">
+        <div class="intro"><p class="eyebrow">A QUIET PLACE TO BE</p><h1 id="calmGardenTitle">Welcome to Calm Garden</h1><p>You can explore gently, make a little pattern, or follow a slow breath. You do not have to finish anything.</p></div>
+        <div class="calm-choice-row" role="group" aria-label="Choose a calm activity">
+          <button class="calm-choice active" type="button" data-calm-tab="bubbles">🫧 Bubble garden</button>
+          <button class="calm-choice" type="button" data-calm-tab="breath">🌈 Rainbow breaths</button>
+          <button class="calm-choice" type="button" data-calm-tab="patterns">🌿 Quiet patterns</button>
+        </div>
+        <section class="calm-activity" id="calmBubbles">
+          <div class="calm-heading"><div><p class="eyebrow">POP OR WATCH</p><h2>Bubble garden</h2><p>Tap a bubble to make it softly pop, or just watch them float.</p></div><div class="calm-count" id="bubbleCount">0 bubbles popped</div></div>
+          <div class="bubble-garden" id="bubbleGarden" aria-label="Floating bubbles">
+            <button class="garden-bubble bubble-a" type="button" aria-label="Pop pink bubble">○</button><button class="garden-bubble bubble-b" type="button" aria-label="Pop blue bubble">○</button><button class="garden-bubble bubble-c" type="button" aria-label="Pop yellow bubble">○</button><button class="garden-bubble bubble-d" type="button" aria-label="Pop green bubble">○</button><button class="garden-bubble bubble-e" type="button" aria-label="Pop purple bubble">○</button><button class="garden-bubble bubble-f" type="button" aria-label="Pop peach bubble">○</button>
+          </div>
+          <p class="calm-message" id="bubbleMessage" aria-live="polite">Take your time. You can pop a bubble or leave them floating.</p>
+          <div class="calm-actions"><button class="primary-button" type="button" id="bubbleReset">Bring the bubbles back</button><button class="outline-button" type="button" id="bubbleQuiet">Quiet the garden</button></div>
+        </section>
+        <section class="calm-activity" id="calmBreath" hidden>
+          <div class="calm-heading"><div><p class="eyebrow">BREATHE YOUR WAY</p><h2>Rainbow breaths</h2><p>Follow the circle if it feels helpful. You can breathe in your own way instead.</p></div></div>
+          <div class="rainbow-breath-stage" id="rainbowBreathStage"><div class="breath-orb" id="breathOrb"><span id="breathPrompt">Ready?</span></div><p id="breathGuide">Press start when you are ready.</p></div>
+          <div class="calm-actions"><button class="primary-button" type="button" id="breathStart">Start a gentle breath</button><button class="outline-button" type="button" id="breathStop">Pause</button></div>
+          <p class="tiny-note">No need to take a deep breath. Comfortable, natural breathing is just right.</p>
+        </section>
+        <section class="calm-activity" id="calmPatterns" hidden>
+          <div class="calm-heading"><div><p class="eyebrow">MAKE A LITTLE PATTERN</p><h2>Quiet patterns</h2><p>Choose shapes and colors to make a pattern. There is no right answer.</p></div></div>
+          <div class="pattern-tools" id="patternTools"><button type="button" data-pattern="🌸">🌸 Flower</button><button type="button" data-pattern="🍃">🍃 Leaf</button><button type="button" data-pattern="⭐">⭐ Star</button><button type="button" data-pattern="💧">💧 Drop</button><button type="button" data-pattern="🪨">🪨 Stone</button></div>
+          <div class="quiet-pattern" id="quietPattern" aria-label="Your pattern"></div>
+          <div class="calm-actions"><button class="primary-button" type="button" id="patternClear">Clear pattern</button><button class="outline-button" type="button" id="patternUndo">Undo last shape</button></div>
+          <p class="calm-message" id="patternMessage" aria-live="polite">Choose a shape to add it to your garden.</p>
+        </section>
+      </section>
+
+      <section class="screen" id="feelingsScreen" aria-labelledby="feelingsTitle">
+        <div class="intro">
+          <p class="eyebrow">LET'S CHECK IN</p>
+          <h1 id="feelingsTitle">How are you feeling right now?</h1>
+          <p>There are no wrong feelings. You can tap a feeling or move your finger along the thermometer.</p><button class="soft-button" type="button" data-go-screen="communication">💬 I want to tell someone something</button>
+        </div>
+
+        <div class="thermometer-layout">
+          <div class="thermometer-card">
+            <div class="thermometer-instructions">
+              <span class="instruction-dot"></span>
+              <span>Choose the feeling that is closest</span>
+            </div>
+            <div class="thermometer" id="thermometer" role="group" aria-label="Feelings thermometer. Tap or drag to choose a feeling.">
+              <div class="thermo-track" aria-hidden="true"></div>
+              <div class="thermo-level-label level-top">BIG FEELINGS</div>
+              <div class="thermo-level-label level-bottom">GENTLE FEELINGS</div>
+              <div class="thermo-marker" id="thermoMarker" aria-hidden="true"></div>
+              <div class="emotion-stops" id="emotionStops"></div>
+            </div>
+            <p class="thermo-hint">You can choose a feeling even if you aren't sure.</p>
+          </div>
+          <aside class="side-note">
+            <div class="cloud-icon" aria-hidden="true">☁</div>
+            <h2>Every feeling is okay.</h2>
+            <p>We can listen to what your body is telling you and choose what might help.</p>
+            <button class="soft-button" id="notSureButton" type="button">I'm not sure</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen" id="communicationScreen" aria-labelledby="communicationTitle">
+        <div class="intro"><p class="eyebrow">YOUR VOICE MATTERS</p><h1 id="communicationTitle">I have something to say</h1><p>Tap one or more pictures to build a message. You can point, show someone, or use the words aloud.</p></div>
+        <div class="communication-message-panel"><div><p class="eyebrow">MY MESSAGE</p><div id="communicationMessage" class="communication-message" aria-live="polite">Your message will appear here.</div></div><div class="communication-actions"><button class="primary-button" id="communicationSpeak" type="button">🔊 Say my message</button><button class="outline-button" id="communicationUndo" type="button">Undo</button><button class="soft-button" id="communicationClear" type="button">Clear</button></div></div>
+        <div class="communication-groups">
+          <section class="communication-group"><h2>💛 I feel...</h2><div class="communication-tiles" id="communicationFeelings"></div></section>
+          <section class="communication-group"><h2>💬 I need...</h2><div class="communication-tiles" id="communicationNeeds"></div></section>
+          <section class="communication-group"><h2>🙌 Please...</h2><div class="communication-tiles" id="communicationRequests"></div></section>
+        </div>
+        <p class="gentle-message" id="communicationHint" aria-live="polite">You can take your time. Every way of communicating counts.</p>
+        <div class="communication-footer"><button class="outline-button" type="button" data-go-screen="cards">Open all my picture cards</button><button class="soft-button" type="button" data-go-screen="feelings">Back to feelings</button></div>
+      </section>
+
+      <section class="screen" id="supportScreen" aria-labelledby="supportTitle">
+        <button class="back-button" id="backToFeelings" type="button">← All feelings</button>
+        <div class="support-heading">
+          <div class="selected-face-wrap"><img id="supportFace" src="images/calm.svg" alt=""></div>
+          <div>
+            <p class="eyebrow">IT'S OKAY TO FEEL THIS</p>
+            <h1 id="supportTitle">You might be feeling calm</h1>
+            <p id="supportMessage">Let's see what could feel good right now.</p>
+          </div>
+        </div>
+        <div class="choice-heading">
+          <h2>What would help?</h2>
+          <p>Choose one. You can change your mind anytime.</p>
+        </div>
+        <div class="support-options" id="supportOptions"></div>
+        <div class="support-footer">
+          <button class="soft-button" id="helpPleaseButton" type="button">I want a grown-up</button>
+          <button class="outline-button" id="tryAnotherButton" type="button">Show me other ideas</button>
+        </div>
+        <div class="gentle-message" id="supportFeedback" aria-live="polite">You are in charge. It's okay to take your time.</div>
+      </section>
+
+      <section class="screen" id="breathingScreen" aria-labelledby="breathingTitle">
+        <div class="intro">
+          <p class="eyebrow">A LITTLE BREATHING BREAK</p>
+          <h1 id="breathingTitle">Paint the rainbow with your finger</h1>
+          <p>Follow the rainbow slowly. Breathe in as you go up, and breathe out as you come back down.</p>
+        </div>
+        <div class="breathing-card">
+          <div class="breath-prompt" aria-live="polite">
+            <span class="breath-orb" id="breathOrb"></span>
+            <div>
+              <p class="eyebrow">YOUR BREATHING GUIDE</p>
+              <h2 id="breathPrompt">Touch the rainbow to begin</h2>
+              <p id="breathSubprompt">Trace the colorful path at your own pace.</p>
+            </div>
+          </div>
+          <div class="rainbow-stage" id="rainbowStage">
+            <svg class="rainbow-guide" viewBox="0 0 720 340" role="img" aria-label="A rainbow arch to trace from left to right and back again">
+              <path class="guide-line" d="M90 270 C130 65 590 65 630 270" />
+              <path class="guide-return" d="M630 270 C590 315 130 315 90 270" />
+              <path class="rainbow-band band-red" d="M90 270 C130 65 590 65 630 270" />
+              <path class="rainbow-band band-orange" d="M115 270 C153 94 567 94 605 270" />
+              <path class="rainbow-band band-yellow" d="M140 270 C176 123 544 123 580 270" />
+              <path class="rainbow-band band-green" d="M165 270 C199 152 521 152 555 270" />
+              <path class="rainbow-band band-blue" d="M190 270 C222 181 498 181 530 270" />
+              <path class="rainbow-band band-purple" d="M215 270 C245 210 475 210 505 270" />
+              <path class="paint-track" id="paintTrack" d="M90 270 C130 65 590 65 630 270 C590 315 130 315 90 270" />
+              <circle class="rainbow-end" cx="90" cy="270" r="13"/>
+              <circle class="rainbow-end" cx="630" cy="270" r="13"/>
+            </svg>
+            <canvas id="paintCanvas" aria-label="Touch and trace the rainbow here"></canvas>
+            <div class="trace-start" id="traceStart">START</div>
+            <div class="trace-finish" id="traceFinish">FINISH</div>
+          </div>
+          <div class="breathing-controls">
+            <button class="primary-button" id="startBreathing" type="button">Start breathing</button>
+            <button class="outline-button" id="resetBreathing" type="button">Start again</button>
+          </div>
+          <p class="tiny-note">No need to take a big breath. A small, comfortable breath is enough. Stop whenever you want.</p>
+          <div class="breathing-complete" id="breathingComplete" hidden>
+            <span aria-hidden="true">🌈</span>
+            <strong>You made a rainbow!</strong>
+            <span>Thank you for taking a little pause.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="groundingScreen" aria-labelledby="groundingTitle">
+        <div class="intro">
+          <p class="eyebrow">LET'S NOTICE THE WORLD</p>
+          <h1 id="groundingTitle">A five-senses treasure hunt</h1>
+          <p>Look around and notice what is near you. You can do these in any order, and you can skip any one.</p>
+        </div>
+        <div class="grounding-progress">
+          <div><strong id="groundingCount">0 of 5 noticed</strong><span>Little discoveries count.</span></div>
+          <div class="progress-track"><span id="groundingProgress"></span></div>
+        </div>
+        <div class="sense-grid" id="senseGrid"></div>
+        <div class="grounding-footer">
+          <button class="outline-button" id="resetGrounding" type="button">Start the hunt again</button>
+          <p id="groundingEncouragement" aria-live="polite">You don't have to find everything. Just noticing is enough.</p>
+        </div>
+      </section>
+
+      <section class="screen" id="cardsScreen" aria-labelledby="cardsTitle">
+        <div class="intro">
+          <p class="eyebrow">CHOOSE A CARD</p>
+          <h1 id="cardsTitle">What would help right now?</h1>
+          <p>Explore simple picture cards together. A child can point, tap, or show a card to communicate.</p>
+        </div>
+        <div class="card-category-tabs" role="group" aria-label="Card categories">
+          <button class="category-tab active" data-category="activities" type="button">Activities</button>
+          <button class="category-tab" data-category="calming" type="button">Calming</button>
+          <button class="category-tab" data-category="routine" type="button">Routine</button>
+          <button class="category-tab" data-category="communication" type="button">I need...</button>
+          <button class="category-tab" data-category="rewards" type="button">Celebrations</button>
+        </div>
+        <div class="card-library-grid" id="kidCardLibrary"></div>
+        <p class="gentle-message" id="cardMessage" aria-live="polite">You can point to a card if words feel tricky.</p>
+      </section>
+
+      <section class="screen" id="routineBuilderScreen" aria-labelledby="routineBuilderTitle">
+        <div class="intro">
+          <p class="eyebrow">PARENT MODE</p>
+          <h1 id="routineBuilderTitle">Build your child's routine</h1>
+          <p>Choose cards from the library, then drag them into the order that works for your child. You can also use the move buttons.</p>
+        </div>
+        <div class="routine-builder-layout">
+          <div class="routine-panel">
+            <h2>Card library</h2>
+            <div class="card-category-tabs compact">
+              <button class="category-tab active" data-parent-category="activities" type="button">Activities</button>
+              <button class="category-tab" data-parent-category="calming" type="button">Calming</button>
+              <button class="category-tab" data-parent-category="routine" type="button">Routine</button>
+              <button class="category-tab" data-parent-category="communication" type="button">Needs</button>
+              <button class="category-tab" data-parent-category="rewards" type="button">Celebrations</button>
+            </div>
+            <div class="parent-library-grid" id="parentCardLibrary"></div>
+          </div>
+          <div class="routine-panel">
+            <div class="panel-heading"><h2>My child's routine</h2><button class="outline-button small-button" id="clearRoutine" type="button">Clear</button></div>
+            <p class="tiny-note">Drag cards here, or press “Add to routine”. Drag to reorder.</p>
+            <ol class="routine-dropzone" id="routineDropzone" aria-label="Routine order">
+              <li class="routine-empty" id="routineEmpty">Your routine cards will appear here.</li>
+            </ol>
+            <button class="primary-button" id="saveRoutine" type="button">Save this routine</button>
+            <p class="tiny-note" id="routineStatus" aria-live="polite">Your routine is saved on this device only.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="trackingScreen" aria-labelledby="trackingTitle">
+        <div class="intro">
+          <p class="eyebrow">PARENT MODE</p>
+          <h1 id="trackingTitle">Sensory strategy tracker</h1>
+          <p>Record what you tried and what you noticed. Edit the column headings and entries to fit your family.</p>
+        </div>
+        <div class="tracker-toolbar">
+          <button class="primary-button" id="addTrackerRow" type="button">+ Add entry</button>
+          <button class="soft-button" id="addTrackerColumn" type="button">+ Add column</button>
+          <button class="outline-button" id="downloadTracker" type="button">Download CSV</button>
+          <button class="outline-button" id="clearTracker" type="button">Clear entries</button>
+        </div>
+        <p class="tiny-note">Tap any heading or cell to edit it. Changes are saved automatically in this browser. Download a CSV to keep a copy or open it in a spreadsheet.</p>
+        <div class="tracker-table-wrap">
+          <table class="tracker-table" id="trackerTable">
+            <thead id="trackerHead"></thead>
+            <tbody id="trackerBody"></tbody>
+          </table>
+        </div>
+        <p class="tiny-note" id="trackerStatus" aria-live="polite">No information is sent to a server.</p>
+      </section>
+
+
+      <section class="screen" id="breathingFunScreen" aria-labelledby="breathingFunTitle">
+        <div class="intro"><p class="eyebrow">BREATHING PLAY</p><h1 id="breathingFunTitle">Choose a gentle breathing game</h1><p>Pick a game, or let Little Steps choose one for you. You can always use the tap version instead of the microphone.</p></div>
+        <div class="tool-row"><button class="primary-button" id="shuffleBreath">Surprise me ✨</button><button class="outline-button" id="micHelp">Microphone & privacy</button></div>
+        <div class="game-picker" id="breathPicker">
+          <button class="game-tile" data-breath="candle"><span>🕯️</span><strong>Blow out the candles</strong><small>Three pretend candles flicker and go out.</small></button>
+          <button class="game-tile" data-breath="bubbles"><span>🫧</span><strong>Bubble wand</strong><small>Make bubbles, then tap to pop them.</small></button>
+          <button class="game-tile" data-breath="dragon"><span>🐉</span><strong>Dragon breaths</strong><small>Help a friendly dragon make a tiny pretend puff.</small></button>
+        </div>
+        <div class="play-panel" id="breathGamePanel" hidden><div class="panel-heading"><h2 id="breathGameTitle">A little breathing game</h2><button class="outline-button small-button" id="breathBack">Choose another</button></div><div class="breath-stage" id="breathStage"><div class="breath-character" id="breathCharacter">🕯️ 🕯️ 🕯️</div><div class="breath-effect" id="breathEffect" aria-live="polite">Ready when you are.</div></div><div class="tool-row"><button class="primary-button" id="startMicGame">Use microphone</button><button class="soft-button" id="tapBreathGame">Tap to play</button><button class="outline-button" id="stopMicGame">Stop</button></div><p class="tiny-note" id="micStatus">Microphone is off. It only listens while you start this game.</p></div>
+      </section>
+
+      <section class="screen" id="activitiesScreen" aria-labelledby="activitiesTitle">
+        <div class="intro"><p class="eyebrow">LET'S PLAY</p><h1 id="activitiesTitle">Pick a little activity</h1><p>Choose something fun, or spin the wheel to find an idea.</p></div>
+        <div class="activity-wheel-card"><div class="wheel" id="activityWheel"><span id="wheelResult">✨</span></div><button class="primary-button" id="spinWheel">Spin the activity wheel</button><p id="wheelMessage" aria-live="polite">No rush. Any activity can be skipped.</p></div>
+        <div class="play-panel"><h2>Count to five</h2><p>Choose a theme and watch the characters move one by one.</p><label>Theme <select id="countTheme"><option value="🚜">Tractors</option><option value="🚧">Construction vehicles</option><option value="🦕">Dinosaurs</option><option value="🦄">Unicorns</option><option value="🚛">Monster trucks</option><option value="🐾">Animals</option></select></label><div class="count-track" id="countTrack" aria-live="polite"><span>Ready?</span></div><div class="tool-row"><button class="primary-button" id="countStart">Count to five</button><button class="outline-button" id="countReset">Again</button></div></div>
+        <div class="play-panel"><h2>Rocket countdown</h2><p>Get ready for a gentle pretend blast off.</p><div class="rocket-launch-scene" id="rocketStage"><div class="space-stars">✦　·　✧　　✦　·　✧　✦</div><div class="rocket-ship">🚀</div><div class="rocket-exhaust">🔥 🔥 🔥</div><div class="planet-row">🌎　🪐　☄️</div></div><button class="primary-button" id="rocketLaunch">Start countdown</button><p id="rocketMessage" aria-live="polite">3… 2… 1…</p></div>
+      </section>
+
+      <section class="screen" id="findItScreen" aria-labelledby="findItTitle">
+        <div class="intro"><p class="eyebrow">FIND IT! HIDDEN OBJECT ADVENTURES</p><h1 id="findItTitle">Can you find the picture?</h1><p>Explore a busy, illustrated world filled with lots of little details. Find the picture shown above. There is no timer, and hints are always okay.</p></div>
+        <div class="find-controls"><label>Scene <select id="findScene"><option value="construction">Construction zone</option><option value="park">Busy park</option><option value="school">Busy school</option></select></label><label>Level <select id="findLevel"><option value="easy">Easy</option><option value="medium">Medium</option><option value="tricky">Tricky</option></select></label><button class="outline-button" id="findHint">Show me a hint</button></div>
+        <div class="find-target"><span>Find this:</span><strong id="findTarget">🚜</strong><b id="findPrompt">Find the excavator</b><span id="findProgress">0 found</span></div>
+        <div class="hidden-scene" id="hiddenScene" aria-label="Tap the object you are looking for"></div><div class="tool-row"><button class="primary-button" id="findNext">New scene round</button><button class="outline-button" id="findVoice">Repeat target</button></div><p id="findFeedback" class="gentle-message" aria-live="polite">Take your time. Look carefully.</p>
+      </section>
+
+      <section class="screen" id="firstThenScreen" aria-labelledby="firstThenTitle"><div class="intro"><p class="eyebrow">MY PLAN</p><h1 id="firstThenTitle">First this, then that</h1><p>Pictures can help show what happens next. You can change the cards any time.</p></div><div class="first-then-board"><div class="first-then-slot"><h2>FIRST</h2><div id="kidFirstSlot" class="slot-card">Choose a picture below</div></div><div class="then-arrow">→</div><div class="first-then-slot"><h2>THEN</h2><div id="kidThenSlot" class="slot-card">Choose a picture below</div></div></div><div class="card-library-grid" id="firstThenChoices"></div><button class="outline-button" id="clearFirstThen">Clear my plan</button></section>
+
+      <section class="screen" id="choicesScreen" aria-labelledby="choicesTitle"><div class="intro"><p class="eyebrow">YOU GET TO CHOOSE</p><h1 id="choicesTitle">Which would you like?</h1><p>Two choices can make deciding feel easier.</p></div><div class="choice-maker"><label>Choice one <input id="choiceOne" value="Apple 🍎" maxlength="40"></label><label>Choice two <input id="choiceTwo" value="Banana 🍌" maxlength="40"></label><button class="primary-button" id="showChoices">Show my choices</button></div><div class="two-choice-grid" id="twoChoiceGrid"><button>Apple 🍎</button><button>Banana 🍌</button></div><p id="choiceFeedback" class="gentle-message" aria-live="polite">Both choices are okay.</p></section>
+
+      <section class="screen" id="needsScreen" aria-labelledby="needsTitle"><div class="intro"><p class="eyebrow">MY WORDS & PICTURES</p><h1 id="needsTitle">I can tell you</h1><p>Tap a card to share what you need or how you feel. A grown-up can help.</p></div><div class="card-category-tabs"><button class="category-tab active" data-voicecards="needs">I Need…</button><button class="category-tab" data-voicecards="am">I Am…</button></div><div class="card-library-grid" id="voiceCardGrid"></div><p id="voiceCardFeedback" class="gentle-message" aria-live="polite">Your message matters.</p></section>
+
+      <section class="screen" id="pauseScreen" aria-labelledby="pauseTitle"><div class="pause-card"><div class="pause-symbol">⏸</div><p class="eyebrow">IT'S OKAY TO PAUSE</p><h1 id="pauseTitle">Stop. Pause. Take your time.</h1><p>You do not have to keep going. You can rest, ask for help, or choose what happens next.</p><div class="pause-actions"><button class="primary-button" id="pauseBreathe">Take a quiet moment</button><button class="soft-button" id="pauseHelp">I need a grown-up</button><button class="outline-button" id="pauseBack">I'm ready to go back</button></div></div></section>
+
+      <section class="screen" id="adventureParkScreen" aria-labelledby="adventureParkTitle">
+        <div class="intro"><p class="eyebrow">A WORLD TO WANDER</p><h1 id="adventureParkTitle">Adventure Park</h1><p>Choose a little trail to explore. There is no timer, no wrong way, and you can pause whenever you like.</p></div>
+        <div class="adventure-tabs" role="group" aria-label="Choose an adventure"><button class="adventure-tab active" type="button" data-adventure="treasure">🌼 Treasure Meadow</button><button class="adventure-tab" type="button" data-adventure="stepping">🐸 Stepping-Stone Creek</button><button class="adventure-tab" type="button" data-adventure="dino">🦕 Dinosaur Garden</button><button class="adventure-tab" type="button" data-adventure="firefly">✨ Firefly Trail</button><button class="adventure-tab" type="button" data-adventure="friends">💚 Friends’ Missions</button><button class="adventure-tab" type="button" data-adventure="bridge">🌉 Build a Bridge</button><button class="adventure-tab" type="button" data-adventure="safari">🐾 Nature Sound Safari</button></div>
+        <section class="adventure-game-card" id="treasureGame"><div class="adventure-game-heading"><div><p class="eyebrow">LOOK CLOSELY</p><h2>Find the meadow treasures</h2><p>Tap the things on your list as you spot them. Explore at your own pace.</p></div><div class="adventure-progress" id="treasureProgress">0 of 4 found</div></div><div class="treasure-list" id="treasureList" aria-label="Things to find"></div><div class="meadow-board" id="meadowBoard" aria-label="Meadow scene"></div><p class="adventure-feedback" id="treasureFeedback" aria-live="polite">Let's see what we can discover!</p><div class="adventure-actions"><button class="primary-button" type="button" id="newMeadowRound">A new meadow</button><button class="outline-button" type="button" id="adventureHint">A little hint</button></div></section>
+        <section class="adventure-game-card" id="steppingGame" hidden><div class="adventure-game-heading"><div><p class="eyebrow">PLAN A PATH</p><h2>Help the frog cross the creek</h2><p>Choose stones to make a path across the water. Try the pattern, or make your own way.</p></div><div class="adventure-progress" id="pathProgress">0 stones</div></div><div class="creek-board"><div class="creek-bank">🌿</div><div class="stone-path" id="stonePath"></div><div class="creek-frog" id="creekFrog" aria-hidden="true">🐸</div><div class="creek-bank">🌱</div></div><div class="stone-choices" id="stoneChoices"></div><p class="adventure-feedback" id="pathFeedback" aria-live="polite">Pick a stepping stone to begin.</p><div class="adventure-actions"><button class="primary-button" type="button" id="newPath">Make a new path</button><button class="outline-button" type="button" id="undoStone">Undo last stone</button></div></section>
+        <section class="adventure-game-card" id="dinoGame" hidden><div class="adventure-game-heading"><div><p class="eyebrow">GENTLE DISCOVERY</p><h2>Meet the garden dinosaurs</h2><p>Tap a dinosaur to learn its name and hear a friendly greeting if voice is turned on.</p></div></div><div class="dino-garden" id="dinoGarden"><button type="button" class="dino-friend" data-dino="fern">🦕<strong>Fern</strong><small>Gentle long-neck</small></button><button type="button" class="dino-friend" data-dino="poppy">🦖<strong>Poppy</strong><small>Garden helper</small></button><button type="button" class="dino-friend" data-dino="pip">🦎<strong>Pip</strong><small>Little explorer</small></button></div><p class="adventure-feedback" id="dinoFeedback" aria-live="polite">Everyone in the garden is happy to meet you.</p></section>
+        <section class="adventure-game-card" id="fireflyGame" hidden><div class="adventure-game-heading"><div><p class="eyebrow">FOLLOW THE GLOW</p><h2>Welcome to Firefly Trail</h2><p>Tap the fireflies as they appear in the garden. There is no order to remember—just explore and watch them glow.</p></div><div class="adventure-progress" id="fireflyProgress">0 fireflies found</div></div><div class="firefly-meadow" id="fireflyMeadow" aria-label="Firefly garden"></div><p class="adventure-feedback" id="fireflyFeedback" aria-live="polite">The fireflies are resting. Tap one when you spot it.</p><div class="adventure-actions"><button class="primary-button" type="button" id="newFireflyRound">Find more fireflies</button><button class="outline-button" type="button" id="pauseFireflies" aria-pressed="false">Pause twinkling</button></div></section>
+        <section class="adventure-game-card" id="friendsGame" hidden><div class="adventure-game-heading"><div><p class="eyebrow">PLAY TOGETHER, YOUR WAY</p><h2>Little missions with friends</h2><p>Choose a friend and lend a hand. These are invitations, not tasks you have to finish.</p></div></div><div class="friend-mission-picker" role="group" aria-label="Choose a friend"><button class="friend-mission-choice active" type="button" data-friend-mission="fern">🦕 <strong>Help Fern</strong><small>Grow a flower</small></button><button class="friend-mission-choice" type="button" data-friend-mission="poppy">🦖 <strong>Help Poppy</strong><small>Make a garden</small></button><button class="friend-mission-choice" type="button" data-friend-mission="pip">🦎 <strong>Help Pip</strong><small>Follow footprints</small></button></div><div class="friend-scene" id="friendScene"><div class="friend-scene-character" id="friendCharacter" aria-hidden="true">🦕</div><div class="friend-scene-copy"><h3 id="friendMissionTitle">Fern's little flower</h3><p id="friendMissionPrompt">Tap the water drops to help Fern's flower grow.</p></div><div class="friend-mission-actions" id="friendMissionActions"></div></div><p class="adventure-feedback" id="friendMissionFeedback" aria-live="polite">Fern is ready when you are.</p><div class="adventure-actions"><button class="outline-button" type="button" id="resetFriendMission">Start this little mission again</button></div></section>
+        <section class="adventure-game-card" id="bridgeGame" hidden><div class="adventure-game-heading"><div><p class="eyebrow">MAKE A WAY ACROSS</p><h2>Build a little bridge</h2><p>Choose pieces to make a crossing for your woodland friend. There is no single right design.</p></div><div class="adventure-progress" id="bridgeProgress">0 pieces</div></div><div class="bridge-scene"><div class="bridge-bank">🌳<br><span>Woodland</span></div><div class="bridge-water" id="bridgeWater"><div class="bridge-build" id="bridgeBuild"></div><div class="bridge-traveller" id="bridgeTraveller" aria-hidden="true">🦊</div></div><div class="bridge-bank">🌼<br><span>Meadow</span></div></div><div class="bridge-piece-choices" id="bridgeChoices"><button type="button" data-bridge-piece="🪵">🪵 <span>Plank</span></button><button type="button" data-bridge-piece="🪨">🪨 <span>Stone</span></button><button type="button" data-bridge-piece="🌿">🌿 <span>Leaf</span></button><button type="button" data-bridge-piece="🌈">🌈 <span>Rainbow</span></button></div><p class="adventure-feedback" id="bridgeFeedback" aria-live="polite">Choose a piece to begin your bridge.</p><div class="adventure-actions"><button class="primary-button" type="button" id="crossBridge">Let's cross!</button><button class="outline-button" type="button" id="undoBridge">Undo piece</button><button class="outline-button" type="button" id="resetBridge">Start again</button></div></section>
+        <section class="adventure-game-card" id="safariGame" hidden><div class="adventure-game-heading"><div><p class="eyebrow">LISTEN & DISCOVER</p><h2>Nature Sound Safari</h2><p>Choose a place, then meet the animals who live there. Tap a friend to hear its name and a gentle sound prompt.</p></div></div><div class="safari-habitats" role="group" aria-label="Choose a habitat"><button type="button" class="safari-habitat active" data-habitat="woodland">🌳 Woodland</button><button type="button" class="safari-habitat" data-habitat="pond">💧 Pond</button><button type="button" class="safari-habitat" data-habitat="night">🌙 Night garden</button></div><div class="safari-animal-grid" id="safariAnimals"></div><p class="adventure-feedback" id="safariFeedback" aria-live="polite">Where shall we explore first?</p></section>
+      </section>
+
+      <section class="screen" id="playScreen" aria-labelledby="playTitle"><div class="intro"><p class="eyebrow">PUZZLES & PLAY</p><h1 id="playTitle">A little creative break</h1><p>Choose a picture puzzle, detailed coloring page, or corn maze. You can stop whenever you like.</p></div><div class="card-category-tabs"><button class="category-tab active" data-play="puzzle">Jigsaw puzzle</button><button class="category-tab" data-play="color">Coloring pages</button><button class="category-tab" data-play="maze">Corn maze</button></div><div class="play-panel" id="puzzlePanel"><h2>Put the picture together</h2><p>Drag each jigsaw piece into the matching space. On a touchscreen, press and drag with your finger.</p><label>Picture <select id="puzzleTheme"><option value="dino">Dinosaur garden</option><option value="farm">Farm friends</option><option value="space">Outer space</option><option value="ocean">Under the sea</option></select></label><div class="jigsaw-layout"><div><h3>Pieces</h3><div class="puzzle-grid" id="puzzleGrid"></div></div><div><h3>Picture board</h3><div class="jigsaw-board" id="jigsawBoard" aria-label="Jigsaw puzzle board"></div></div></div><p id="puzzleMessage" aria-live="polite">Choose a piece and find its space.</p><button class="outline-button" id="resetPuzzle">Mix up the pieces</button></div><div class="play-panel" id="colorPanel" hidden><h2>Choose a coloring page</h2><div class="color-page-picker"><button class="soft-button" data-color-page="garden">🌻 Garden</button><button class="soft-button" data-color-page="dino">🦕 Dinosaurs</button><button class="soft-button" data-color-page="castle">🏰 Castle</button><button class="soft-button" data-color-page="ocean">🐠 Ocean</button><button class="soft-button" data-color-page="farm">🐴 Farm</button></div><p>Choose a color, then tap or draw over the picture. The selected color is shown clearly.</p><div class="selected-color-label"><span id="selectedColorSwatch"></span><strong id="selectedColorName">Pink selected</strong></div><div class="color-palette" id="colorPalette"><button data-color="#ef7894" data-name="Pink" style="--swatch:#ef7894"><i></i>Pink</button><button data-color="#f5c842" data-name="Yellow" style="--swatch:#f5c842"><i></i>Yellow</button><button data-color="#64ad72" data-name="Green" style="--swatch:#64ad72"><i></i>Green</button><button data-color="#5ba8e5" data-name="Blue" style="--swatch:#5ba8e5"><i></i>Blue</button><button data-color="#a77be0" data-name="Purple" style="--swatch:#a77be0"><i></i>Purple</button><button data-color="#f28b35" data-name="Orange" style="--swatch:#f28b35"><i></i>Orange</button><button data-color="#8b5a3c" data-name="Brown" style="--swatch:#8b5a3c"><i></i>Brown</button><button data-color="#333333" data-name="Black" style="--swatch:#333333"><i></i>Black</button><button data-color="#ffffff" data-name="White" style="--swatch:#ffffff"><i></i>White</button><button data-color="#f3b6dc" data-name="Light pink" style="--swatch:#f3b6dc"><i></i>Light pink</button><button data-color="#8bd4ce" data-name="Turquoise" style="--swatch:#8bd4ce"><i></i>Turquoise</button><button data-color="#b7b7b7" data-name="Gray" style="--swatch:#b7b7b7"><i></i>Gray</button></div><div id="coloringCanvas" class="coloring-canvas" aria-label="Coloring picture"></div><button class="outline-button" id="clearColoring">Start this page again</button></div><div class="play-panel" id="mazePanel" hidden><h2>Find your way through the corn maze</h2><p>Put your finger on the tractor and drag along the path through the corn rows to the barn. If you reach a wall, try another path.</p><div class="maze-scene-wrap"><div id="mazeBoard" class="corn-maze" aria-label="Interactive corn maze"></div></div><div class="maze-controls"><button class="outline-button" id="newMaze">New maze</button><button class="outline-button" id="mazeHint">Show a hint</button></div><p id="mazeMessage" aria-live="polite">Start at the tractor. Follow the path!</p></div></section>
+
+      
+      <section class="screen" id="buildSpaceScreen" aria-labelledby="buildSpaceTitle">
+        <div class="intro">
+          <p class="eyebrow">IMAGINE · BUILD · PAINT</p>
+          <h1 id="buildSpaceTitle">Build Space</h1>
+          <p>Choose something to build, add parts, move them around, and paint your creation. There is no wrong way to make it!</p>
+        </div>
+        <div class="build-space-layout">
+          <div class="play-panel build-workshop">
+            <div class="build-toolbar">
+              <label>What shall we build?
+                <select id="buildType">
+                  <option value="robot">Robot</option><option value="car">Car</option>
+                  <option value="monster">Monster truck</option><option value="tractor">Tractor</option>
+                  <option value="transformer">Transformer</option><option value="spaceship">Spaceship</option><option value="rescue">Rescue truck</option><option value="digger">Digger</option><option value="racecar">Race car</option>
+                </select>
+              </label>
+              <label>Give it a name <input id="buildName" maxlength="32" placeholder="e.g. Zoom Bot"></label>
+            </div>
+            <div class="build-view-tools"><button class="soft-button" id="build3DView" type="button" aria-pressed="false">✨ Show depth view</button><span id="buildViewHint">Flat workshop view</span></div>
+            <div class="build-stage-wrap" id="buildStageWrap">
+              <svg id="buildStage" class="build-stage" viewBox="0 0 640 420" tabindex="0" role="group" aria-label="Your building workshop canvas. Select a piece and use arrow keys to move it." aria-label="Your building workshop canvas">
+                <defs><pattern id="buildGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e8eee9" stroke-width="1"/></pattern></defs>
+                <rect width="640" height="420" rx="22" fill="#fbfdfb"/>
+                <rect width="640" height="420" rx="22" fill="url(#buildGrid)"/>
+                <text x="320" y="215" text-anchor="middle" fill="#82938a" font-size="22">Your creation starts here!</text>
+              </svg>
+            </div>
+            <p class="build-instruction">Tap a piece to select it. Drag to move it, or use the tools to turn, resize, copy and layer it. You can also use your keyboard arrow keys.</p>
+            <div class="build-edit-tools" aria-label="Selected piece tools">
+              <button class="soft-button" id="buildRotateLeft" type="button">↶ Turn left</button>
+              <button class="soft-button" id="buildRotateRight" type="button">↷ Turn right</button>
+              <button class="soft-button" id="buildSmaller" type="button">− Smaller</button>
+              <button class="soft-button" id="buildBigger" type="button">＋ Bigger</button>
+              <button class="soft-button" id="buildDuplicate" type="button">▢ Make a copy</button>
+              <button class="soft-button" id="buildFront" type="button">Bring forward</button>
+              <button class="soft-button" id="buildBack" type="button">Send backward</button>
+            </div>
+            <div class="build-actions">
+              <button class="soft-button" id="buildUndo" type="button">Undo</button>
+              <button class="soft-button" id="buildTransform" type="button">Transform into a robot</button>
+              <button class="soft-button" id="buildDelete" type="button">Remove selected part</button>
+              <button class="soft-button" id="buildClear" type="button">Start over</button>
+              <button class="primary-button" id="buildSave" type="button">Save my creation</button>
+            </div>
+            <p id="buildStatus" aria-live="polite">Let's make something amazing!</p>
+          </div>
+          <aside class="play-panel build-toolbox">
+            <h2>Build tools</h2>
+            <p>Add a part to your creation.</p>
+            <div class="build-parts" id="buildParts">
+              <button type="button" data-part="body">▰ Body</button><button type="button" data-part="wheel">● Wheel</button>
+              <button type="button" data-part="window">▱ Window</button><button type="button" data-part="arm">↗ Arm</button>
+              <button type="button" data-part="leg">▯ Leg</button><button type="button" data-part="eye">◉ Eye</button>
+              <button type="button" data-part="antenna">⌁ Antenna</button><button type="button" data-part="wing">◢ Wing</button>
+              <button type="button" data-part="scoop">▱ Scoop</button><button type="button" data-part="exhaust">≋ Exhaust</button>
+              <button type="button" data-part="horn">♧ Horn</button><button type="button" data-part="star">★ Star</button>
+              <button type="button" data-part="claw">✥ Claw</button><button type="button" data-part="propeller">✣ Propeller</button>
+              <button type="button" data-part="bucket">▱ Bucket</button><button type="button" data-part="bumper">▬ Bumper</button>
+              <button type="button" data-part="track">▣ Tank track</button><button type="button" data-part="shield">⬟ Shield</button>
+              <button type="button" data-part="light">● Light</button><button type="button" data-part="smile">⌣ Smile</button>
+              <button type="button" data-part="roof">⌃ Roof</button><button type="button" data-part="drill">⚙ Drill</button><button type="button" data-part="gear">✿ Gear</button><button type="button" data-part="grille">▤ Grille</button><button type="button" data-part="jet">➤ Jet</button><button type="button" data-part="fin">▲ Fin</button><button type="button" data-part="siren">🚨 Siren</button><button type="button" data-part="spring">〰 Spring</button><button type="button" data-part="flag">⚑ Flag</button><button type="button" data-part="flower">✿ Flower</button><button type="button" data-part="magnet">🧲 Magnet</button><button type="button" data-part="spike">⌃ Spike</button>
+            </div>
+            <div class="workshop-tip"><strong>✨ Workshop idea</strong><span>Try adding a siren, flower, flag, or spring to give your creation its own personality.</span></div><h2>Paint shop</h2>
+            <p>Pick a color. The color name and swatch stay visible.</p>
+            <div class="build-color-name"><span id="buildColorPreview"></span><strong id="buildColorLabel">Blue selected</strong></div>
+            <div class="build-palette" id="buildPalette">
+              <button type="button" data-color="#4f9bd8" data-name="Blue" style="--paint:#4f9bd8"><i></i>Blue</button>
+              <button type="button" data-color="#e85d75" data-name="Pink" style="--paint:#e85d75"><i></i>Pink</button>
+              <button type="button" data-color="#f2c94c" data-name="Yellow" style="--paint:#f2c94c"><i></i>Yellow</button>
+              <button type="button" data-color="#59a879" data-name="Green" style="--paint:#59a879"><i></i>Green</button>
+              <button type="button" data-color="#9b78c9" data-name="Purple" style="--paint:#9b78c9"><i></i>Purple</button>
+              <button type="button" data-color="#f28b42" data-name="Orange" style="--paint:#f28b42"><i></i>Orange</button>
+              <button type="button" data-color="#e9e5dc" data-name="White" style="--paint:#e9e5dc"><i></i>White</button>
+              <button type="button" data-color="#4b535b" data-name="Charcoal" style="--paint:#4b535b"><i></i>Charcoal</button>
+              <button type="button" data-color="#9b6846" data-name="Brown" style="--paint:#9b6846"><i></i>Brown</button>
+              <button type="button" data-color="#8bd4ce" data-name="Turquoise" style="--paint:#8bd4ce"><i></i>Turquoise</button>
+            </div>
+            <h2>My creations</h2>
+            <div id="savedBuilds" class="saved-builds"><p class="tiny-note">Your saved creations will appear here.</p></div>
+            <button class="outline-button" id="buildDownload" type="button">Download my creations</button><p class="tiny-note">To remove a saved design, choose it below and use its Remove button.</p>
+          </aside>
+        </div>
+        <section class="play-panel garage-panel" aria-labelledby="garageTitle">
+          <div class="garage-heading"><div><p class="eyebrow">YOUR PERSONAL WORKSHOP</p><h2 id="garageTitle">My Garage</h2><p>Your saved creations can park here. Pick one to take for a gentle test drive.</p></div><span class="garage-badge">🛠️</span></div>
+          <div id="buildGarage" class="build-garage"><p class="tiny-note">Save a creation above to see it here.</p></div>
+        </section>
+        <section class="play-panel test-drive-panel" aria-labelledby="driveTitle">
+          <div class="garage-heading"><div><p class="eyebrow">TAKE IT FOR A SPIN</p><h2 id="driveTitle">Test Drive Trail</h2><p id="driveSelected">Choose a creation from your garage.</p></div><span class="drive-score">⭐ <strong id="driveScore">0</strong></span></div>
+          <label class="drive-world-choice">Choose a place to explore <select id="driveWorld"><option value="meadow">🌿 Meadow Lane</option><option value="moon">🌙 Moon Garden</option><option value="rainbow">🌈 Rainbow Road</option></select></label><canvas id="driveCanvas" width="640" height="400" aria-label="A gentle top-down driving game. Collect stars and explore the path."></canvas>
+          <div class="drive-controls"><div class="drive-pad"><button type="button" data-drive="ArrowUp" aria-label="Drive up">↑</button><div><button type="button" data-drive="ArrowLeft" aria-label="Drive left">←</button><button type="button" data-drive="ArrowDown" aria-label="Drive down">↓</button><button type="button" data-drive="ArrowRight" aria-label="Drive right">→</button></div></div><div class="drive-actions"><button class="primary-button" id="driveStart" type="button">Start driving</button><button class="outline-button" id="drivePause" type="button">Pause</button><p id="driveMessage" aria-live="polite">Collect the stars and explore at your own pace. No timer, no losing.</p></div></div>
+        </section>
+      </section>
+
+<section class="screen" id="cardMakerScreen" aria-labelledby="cardMakerTitle"><div class="intro"><p class="eyebrow">PARENT MODE</p><h1 id="cardMakerTitle">Activity & routine card studio</h1><p>Create picture cards for activities, individual routine steps, calming tools, or communication. Every card is saved to your family card library.</p></div><div class="maker-layout"><div class="play-panel"><label>What kind of card? <select id="newCardGroup"><option value="activities">Activity</option><option value="routine">Routine step</option><option value="calming">Calming strategy</option><option value="communication">I need…</option><option value="rewards">Celebration</option></select></label><label>Card title <input id="newCardName" placeholder="e.g. Build with blocks" maxlength="60"></label><label>Helpful description <input id="newCardDetail" placeholder="e.g. Choose blocks and build" maxlength="120"></label><label>Picture symbol (emoji) <input id="newCardEmoji" value="🧱" maxlength="8"></label><div class="maker-presets"><strong>Quick starts</strong><div class="tool-row"><button class="soft-button small-button" type="button" data-card-preset="activity">Activity ideas</button><button class="soft-button small-button" type="button" data-card-preset="routine">Routine steps</button></div><div id="cardPresetChoices" class="preset-choice-grid"></div></div><button class="primary-button" id="createPictureCard">Create reusable card</button><p id="makerStatus" aria-live="polite"></p></div><div class="play-panel"><h2>Live card preview</h2><div class="custom-card-preview" id="customCardPreview"><span>🧱</span><strong>Build with blocks</strong><small>Choose blocks and build</small></div><p class="tiny-note">New cards appear in My Cards, the routine builder, and First–Then boards.</p><button class="outline-button" id="downloadCustomCards">Download my custom cards</button><div id="customCardList"></div></div></div></section>
+      <section class="screen" id="parentFirstThenScreen" aria-labelledby="parentFirstThenTitle"><div class="intro"><p class="eyebrow">PARENT MODE</p><h1 id="parentFirstThenTitle">Create a First–Then board</h1><p>Choose cards from your family card library and place them in either slot.</p></div><div class="first-then-board"><div class="first-then-slot"><h2>FIRST</h2><div id="parentFirstSlot" class="slot-card">Drag or tap a card</div></div><div class="then-arrow">→</div><div class="first-then-slot"><h2>THEN</h2><div id="parentThenSlot" class="slot-card">Drag or tap a card</div></div></div><div class="card-library-grid" id="parentFirstThenChoices"></div><button class="primary-button" id="saveFirstThen">Save First–Then board</button><p id="firstThenStatus" aria-live="polite"></p></section>
+
+      <section class="screen" id="accountScreen" aria-labelledby="accountTitle"><div class="intro"><p class="eyebrow">FAMILY ACCOUNT</p><h1 id="accountTitle">Private family sign-in</h1><p>Connect a Supabase project to enable email sign-in and private cloud storage. Until configured, this app keeps data in this browser.</p></div><div class="play-panel account-panel"><p id="accountStatus" aria-live="polite">Supabase is not configured yet. See SUPABASE_SETUP.md before enabling cloud accounts.</p><label>Email <input type="email" id="accountEmail" autocomplete="email" placeholder="you@example.com"></label><label>Password <input type="password" id="accountPassword" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></label><div class="tool-row"><button class="primary-button" id="accountSignUp">Create account</button><button class="soft-button" id="accountSignIn">Sign in</button><button class="outline-button" id="accountSignOut">Sign out</button></div><p class="tiny-note">Never place a Supabase service-role key in this app. The browser uses only the public anon/publishable key; database Row Level Security protects each family's records.</p></div></section>
+
+      <section class="screen" id="parentProfileScreen" aria-labelledby="parentProfileTitle">
+        <div class="intro"><p class="eyebrow">PARENT MODE</p><h1 id="parentProfileTitle">My child’s profile & preferences</h1><p>A simple place to keep helpful information close at hand. These notes are guides for grown-ups—not labels or rules for your child.</p></div>
+        <div class="profile-layout">
+          <div class="play-panel profile-panel">
+            <h2>A little about my child</h2>
+            <label>Child’s name or nickname <input id="profileName" maxlength="60" placeholder="What should we call them?"></label>
+            <label>How does my child most often communicate? <select id="profileCommunication"><option value="">Choose if helpful</option><option>Speech / words</option><option>Pictures or communication cards</option><option>Gestures, pointing, or signs</option><option>Communication device</option><option>A mix of ways</option><option>Still discovering what works</option></select></label>
+            <label>Helpful ways to offer choices <textarea id="profileChoices" rows="3" placeholder="e.g. Show two pictures, allow extra time, use short phrases…"></textarea></label>
+            <label>Things that may feel uncomfortable <textarea id="profileAvoid" rows="3" placeholder="e.g. Sudden loud sounds, bright lights, unexpected changes…"></textarea></label>
+            <label>Other helpful notes for grown-ups <textarea id="profileNotes" rows="4" placeholder="Interests, favorite topics, ways to offer support, important reminders…"></textarea></label>
+          </div>
+          <div class="play-panel profile-panel">
+            <h2>Things that may help</h2><p class="tiny-note">Select any that your child enjoys or finds useful. Preferences can change.</p>
+            <div class="profile-checks" id="profileSupports">
+              <label><input type="checkbox" value="Quiet space"> Quiet space</label><label><input type="checkbox" value="Headphones"> Headphones</label><label><input type="checkbox" value="Movement breaks"> Movement breaks</label><label><input type="checkbox" value="Soft or familiar objects"> Soft or familiar objects</label><label><input type="checkbox" value="Drawing or creative play"> Drawing or creative play</label><label><input type="checkbox" value="Music or familiar sounds"> Music or familiar sounds</label><label><input type="checkbox" value="Visual schedule"> Visual schedule</label><label><input type="checkbox" value="Extra time to respond"> Extra time to respond</label><label><input type="checkbox" value="A trusted grown-up nearby"> A trusted grown-up nearby</label><label><input type="checkbox" value="A choice to pause or stop"> A choice to pause or stop</label>
+            </div>
+            <div class="profile-actions"><button class="primary-button" id="saveChildProfile" type="button">Save profile</button><button class="outline-button" id="exportChildProfile" type="button">Export profile</button></div>
+            <p id="profileStatus" aria-live="polite">Profile information is stored on this device.</p>
+            <p class="tiny-note">Keep sensitive details to a minimum. This profile is stored in this browser and is not automatically shared with school or care providers.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="grownupsScreen" aria-labelledby="grownupsTitle">
+        <div class="intro">
+          <p class="eyebrow">FOR THE GROWN-UPS</p>
+          <h1 id="grownupsTitle">Support for parents & caregivers</h1>
+          <p>This app is a support tool, not a test or a treatment plan. Follow the child's cues and their care team's guidance.</p>
+        </div>
+        <div class="parent-guide find-parent-settings"><h2>Find It! game settings</h2><p>Choose the scene and difficulty your child will see. You can also choose which objects to include.</p><div class="find-controls"><label>Scene <select id="parentFindScene"><option value="construction">Construction zone</option><option value="park">Busy park</option><option value="school">Busy school</option></select></label><label>Level <select id="parentFindLevel"><option value="easy">Easy</option><option value="medium">Medium</option><option value="tricky">Tricky</option></select></label></div><div id="parentFindTargets" class="target-checklist"></div><button class="primary-button" id="saveFindSettings">Save Find It! settings</button><p id="findSettingsStatus" aria-live="polite">The child game uses its own scene controls until settings are saved.</p></div>
+        <div class="grownup-grid">
+          <article class="info-card">
+            <span class="info-icon">♡</span>
+            <h2>Offer, don't insist</h2>
+            <p>Let the child choose, decline, pause, or ask for another option. A hug should always be offered, never assumed.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-icon">◌</span>
+            <h2>Keep it low-pressure</h2>
+            <p>Use a calm voice, fewer words, and enough time. The child does not need to finish an activity to succeed.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-icon">✎</span>
+            <h2>Make it their own</h2>
+            <p>Change the suggestions to match the child's preferences, sensory profile, communication style, and professional plan.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-icon">☼</span>
+            <h2>Stay with them</h2>
+            <p>This prototype does not monitor safety or replace adult support. Stay nearby, especially when a child is distressed.</p>
+          </article>
+        </div>
+        <div class="parent-guide">
+          <h2>Understanding sensory needs</h2>
+          <p>Children may seek, avoid, or respond differently to sound, touch, movement, light, taste, and other sensations. What helps can change from day to day. Observe patterns with curiosity rather than treating a behavior as “good” or “bad.”</p>
+          <h3>Try a simple observe–offer–notice approach</h3>
+          <ol>
+            <li><strong>Observe:</strong> What happened just before the moment? Consider noise, transitions, hunger, tiredness, uncertainty, and communication demands.</li>
+            <li><strong>Offer:</strong> Present one or two familiar options, using pictures or short phrases. Give time to respond and accept “no.”</li>
+            <li><strong>Notice:</strong> Record what was offered, how long it lasted, and what changed—if anything. One experience does not prove a strategy will always work.</li>
+          </ol>
+          <h3>Make communication easier</h3>
+          <p>Keep useful “I need…” cards within reach: help, break, quiet, more time, stop, drink, toilet, hungry, hurt, and “I don't know.” Honor the message as promptly as possible, including when a child communicates by pointing, gesture, device, or behavior.</p>
+          <h3>Build routines with flexibility</h3>
+          <p>Use a small number of clear steps, show what is happening now and next, and prepare for changes when possible. A routine is a support—not a rule a child must complete at all costs.</p>
+          <h3>When to seek individualized guidance</h3>
+          <p>Discuss persistent distress, changes in sleep or eating, safety concerns, or strategies that seem uncomfortable with your child's pediatrician and qualified care team. This app offers general ideas and is not a substitute for individualized clinical advice.</p>
+        </div>
+        <div class="privacy-note">
+          <strong>Privacy</strong>
+          <p>Without Supabase configured and a family account signed in, app data stays in this browser. When Supabase is configured, selected family records sync to a private account protected by database Row Level Security. Microphone audio is never recorded or uploaded.</p>
+        </div>
+      </section>
+
+      <section class="screen settings-screen" id="settingsScreen" aria-labelledby="settingsTitle" tabindex="-1">
+        <div class="intro"><p class="eyebrow">MAKE THIS WORLD COMFORTABLE</p><h1 id="settingsTitle">My settings</h1><p>Choose what feels comfortable. You can change these settings at any time.</p></div>
+        <div class="settings-grid">
+          <article class="settings-card"><div><strong>Gentle movement</strong><p>Reduce moving and animated effects across the app.</p></div><label class="switch-label"><input type="checkbox" id="settingReduceMotion"><span>Reduce motion</span></label></article>
+          <article class="settings-card"><div><strong>Bigger words</strong><p>Make text easier to see and read.</p></div><label class="switch-label"><input type="checkbox" id="settingLargeText"><span>Larger text</span></label></article>
+          <article class="settings-card"><div><strong>Clear contrast</strong><p>Make text and controls stand out more.</p></div><label class="switch-label"><input type="checkbox" id="settingContrast"><span>High contrast</span></label></article>
+          <article class="settings-card"><div><strong>Voice volume</strong><p>Choose a softer voice volume when spoken prompts are on.</p><label class="range-label" for="settingVoiceVolume">Voice volume <output id="settingVoiceValue">70%</output></label><input id="settingVoiceVolume" type="range" min="20" max="100" step="10" value="70"></article>
+        </div>
+        <div class="settings-footer"><p id="settingsStatus" aria-live="polite">Your choices are saved on this device.</p><button class="outline-button" id="settingsReset" type="button">Reset settings</button><button class="soft-button" type="button" data-go-screen="home">Back to my world</button></div>
+      </section>
+    </main>
+
+    <footer class="app-footer"><span>little steps</span><span>Small steps are still steps.</span></footer>
+  </div>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="upgrades.js"></script>
+  <script src="build-space.js"></script>
+  <script src="build-space-3d.js"></script>
+  <script src="build-drive.js"></script>
+  <script src="adventure-park.js"></script>
+  <script src="adventure-expansion.js"></script>
+  <script src="friends-world.js"></script>
+  <script src="calm-garden.js"></script>
+  <script src="communication.js"></script>
+  <script src="parent-profile.js"></script>
+  <script src="settings.js"></script>
+  <script src="world-map.js"></script>
+</body>
+</html>
